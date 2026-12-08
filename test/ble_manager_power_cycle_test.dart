@@ -86,9 +86,13 @@ void main() {
       'an old service discovery cannot finish a new connection after power off',
       () async {
     UniversalBle.queueType = QueueType.none;
-    addTearDown(() => UniversalBle.queueType = QueueType.global);
+    addTearDown(() => UniversalBle.queueType = QueueType.auto);
     final oldServices = Completer<List<BleService>>();
     final newServices = Completer<List<BleService>>();
+    addTearDown(() {
+      if (!oldServices.isCompleted) oldServices.complete([]);
+      if (!newServices.isCompleted) newServices.complete([]);
+    });
     final platform = _Platform()..discoveryReplies = [oldServices, newServices];
     UniversalBle.setInstance(platform);
     final manager = BleManager();
@@ -100,6 +104,11 @@ void main() {
     await flushEvents();
     expect((await first).$1, isFalse);
 
+    // Complete the stale discovery after power-off (universal_ble 3.x
+    // deduplicates in-flight discoverServices calls per device until settled).
+    oldServices.complete([]);
+    await flushEvents();
+
     platform.updateAvailability(AvailabilityState.poweredOn);
     var completed = false;
     final second =
@@ -109,8 +118,6 @@ void main() {
     });
     await flushEvents();
     expect(platform.discoveryCalls, 2);
-    oldServices.complete([]);
-    await flushEvents();
     expect(completed, isFalse);
     final expected = [BleService('180f', [])];
     newServices.complete(expected);
@@ -179,8 +186,9 @@ class _Platform extends UniversalBlePlatform {
   @override
   Future<List<BleService>> discoverServices(
     String deviceId,
-    bool withDescriptors,
-  ) async {
+    bool withDescriptors, {
+    DiscoverServicesPlatformConfig? platformConfig,
+  }) async {
     final index = discoveryCalls++;
     return discoveryReplies == null
         ? []

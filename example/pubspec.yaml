@@ -47,7 +47,7 @@ dependencies:
   bloc: ^9.1.0
   flutter_svg: ^2.0.17
   provider: ^6.1.5
-  file_picker: ^11.0.2
+  file_picker: ^13.1.0
   mcumgr_flutter: ^0.9.1
   flutter_bloc: ^9.1.1
 
