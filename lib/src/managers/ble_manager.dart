@@ -82,11 +82,9 @@ class BleManager extends BleGattManager {
       }
     });
 
-    UniversalBle.onConnectionChange = (
-      String deviceId,
-      bool isConnected,
-      String? error,
-    ) {
+    UniversalBle.onConnectionChange = (BleConnectionChange change) {
+      final deviceId = change.deviceId;
+      final isConnected = change.isConnected;
       logger.d("Connection change for $deviceId: $isConnected");
       if (isConnected) {
         _connectedDevicesIds.add(deviceId);
@@ -97,12 +95,10 @@ class BleManager extends BleGattManager {
       }
     };
 
-    UniversalBle.onValueChange = (
-      String deviceId,
-      String characteristicId,
-      Uint8List value,
-      int? timestamp,
-    ) {
+    UniversalBle.onValueChange = (BleCharacteristicValue event) {
+      final deviceId = event.deviceId;
+      final characteristicId = event.characteristicId;
+      final value = event.value;
       String streamIdentifier =
           _getCharacteristicKey(deviceId, characteristicId);
       if (!_streamControllers.containsKey(streamIdentifier)) {
@@ -499,11 +495,7 @@ class BleManager extends BleGattManager {
   /// Cancel connection state subscription
   void dispose() {
     _availabilitySubscription?.cancel();
-    UniversalBle.onConnectionChange = (
-      String deviceId,
-      bool isConnected,
-      String? error,
-    ) {};
+    UniversalBle.onConnectionChange = (_) {};
     UniversalBle.stopScan();
     UniversalBle.onScanResult = (_) {};
     _scanStreamController?.close();
