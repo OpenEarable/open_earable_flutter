@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Updated dependencies to latest versions.
+
 ## 2.5.0
 
 - Decode compact firmware 2.3.x IMU samples back to the same float values and units; retain legacy firmware and SD formats.
