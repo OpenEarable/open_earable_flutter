@@ -41,6 +41,7 @@ dependencies:
   pub_semver: ^2.2.1
   open_earable_protocols: ^0.0.4
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

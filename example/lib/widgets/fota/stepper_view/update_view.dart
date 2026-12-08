@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../logger_screen/logger_screen.dart';
 import 'package:open_earable_flutter/open_earable_flutter.dart';

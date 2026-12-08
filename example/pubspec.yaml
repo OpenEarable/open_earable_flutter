@@ -51,6 +51,8 @@ dependencies:
   mcumgr_flutter: ^0.10.1
   flutter_bloc: ^9.1.1
 
+  material_ui: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
