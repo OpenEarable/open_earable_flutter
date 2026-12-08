@@ -20,19 +20,19 @@ class FirmwareList extends StatelessWidget {
         floatingActionButton: FloatingActionButton(
           onPressed: () async {
             // Navigator.pop(context, 'Firmware');
-            FilePickerResult? result = await FilePicker.pickFiles(
+            final files = await FilePicker.pickFiles(
               type: FileType.custom,
               allowedExtensions: ['zip', 'bin'],
             );
-            if (result == null) {
+            if (files.isEmpty) {
               return;
             }
-            final ext = result.files.first.extension;
+            final firstResult = files.first;
+            final ext = firstResult.extension;
             final fwType = ext == 'zip'
                 ? FirmwareType.multiImage
                 : FirmwareType.singleImage;
 
-            final firstResult = result.files.first;
             final file = File(firstResult.path!);
             final bytes = await file.readAsBytes();
 
