@@ -4,6 +4,7 @@ import 'package:open_earable_flutter/src/models/capabilities/fota_slot_info_capa
 import 'package:mcumgr_flutter/mcumgr_flutter.dart';
 
 import 'model/firmware_update_request.dart';
+import 'utils/mcumgr_device_id.dart';
 
 /// Standard BLE service UUID for the MCUmgr SMP transport.
 const String mcuMgrSmpServiceUuid = '8d53dc1d-1db7-4cd3-868b-8a527460aa84';
@@ -62,7 +63,7 @@ class McuMgrFotaSlotInfoManager implements FotaSlotInfoCapability {
   McuMgrFotaSlotInfoManager({
     required String deviceId,
     UpdateManagerFactory? updateManagerFactory,
-  })  : _deviceId = deviceId,
+  })  : _deviceId = mcumgrDeviceId(deviceId),
         _updateManagerFactory =
             updateManagerFactory ?? FirmwareUpdateManagerFactory();
 
